@@ -1,9 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import PageHeader from '../../Compenants/PageHeader'
-import Provisional from '../../Compenants/Provisional'
-import Question from '../../Compenants/Question/Question'
-import { ArrowRight } from '../../Compenants/Icons'
+import PageHeader from '../../Components/PageHeader'
+import Provisional from '../../Components/Provisional'
+import Question from '../../Components/Question/Question'
+import { ArrowRight } from '../../Components/Icons'
 import { QuestionGroups } from '../../assets/Data/QuestionList'
 
 export default function Faq() {

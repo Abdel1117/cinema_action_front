@@ -1,10 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import PageHeader from '../../Compenants/PageHeader'
-import Provisional from '../../Compenants/Provisional'
-import YouTubeEmbed from '../../Compenants/Cookies/YouTubeEmbed'
+import PageHeader from '../../Components/PageHeader'
+import Provisional from '../../Components/Provisional'
+import YouTubeEmbed from '../../Components/Cookies/YouTubeEmbed'
 import still from '../../assets/stills/reel-116.jpg'
-import { ArrowRight } from '../../Compenants/Icons'
+import { ArrowRight } from '../../Components/Icons'
 import { FESTIVAL } from '../../assets/Data/festival'
 
 // PROVISOIRE : conditions et spécifications rédigées comme base de travail, à valider dans le règlement officiel.

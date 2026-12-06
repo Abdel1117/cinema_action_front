@@ -1,70 +1,78 @@
-# Getting Started with Create React App
+# Ciné Action Festival · site web
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Le site du Ciné Action Festival, festival du court métrage d'action, arts martiaux au cœur. Il présente le festival, publie l'appel à films du concours et doit, à terme, recevoir les inscriptions et les films des candidats.
 
-## Available Scripts
+Éditeur : l'association Ciné Action Festival (loi 1901), Longjumeau. Hébergement : VPS OVH.
 
-In the project directory, you can run:
+## Démarrer
 
-### `npm start`
+Node.js 20.19 ou plus récent.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```sh
+npm install
+npm start          # serveur de développement sur http://localhost:3000
+npm run build      # version de production dans build/
+npm run preview    # sert build/ en local (sans les balises de partage par page, appliquées par nginx)
+npm run lint       # ESLint
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Stack : React 18, Vite, React Router 6, Tailwind CSS 3. Pas encore de backend.
 
-### `npm test`
+## Configuration
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Copier `.env.example` en `.env.local` (développement) ou `.env.production` (build) et compléter :
 
-### `npm run build`
+| Variable | Rôle |
+| --- | --- |
+| `VITE_API_URL` | URL de l'API du festival. Vide tant que le backend n'existe pas : le formulaire « Me prévenir » est alors simulé en développement et masqué en production. |
+| `VITE_SITE_URL` | Adresse publique du site, sans `/` final. Nécessaire pour l'image d'aperçu sur les réseaux sociaux, les URL canoniques et `sitemap.xml`. |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Ces valeurs sont publiques (elles finissent dans le JavaScript envoyé au navigateur) : n'y mettre aucun secret.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Où modifier le contenu
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Fichier | Contenu |
+| --- | --- |
+| `src/assets/Data/festival.js` | Durée des films, date d'ouverture des inscriptions, dates et lieu de l'édition, réseaux sociaux, mention « provisoire » |
+| `src/assets/Data/legal.js` | Informations légales (siège, RNA, contacts, direction de la publication). Une valeur `null` s'affiche « à compléter ». |
+| `src/assets/Data/QuestionList.js` | Questions de la FAQ |
+| `src/seo.js` | Titre et description de chaque page. Toute nouvelle route publique doit y être ajoutée. |
+| `public/og-image.jpg` | Image d'aperçu sur les réseaux sociaux (1200 × 630) |
 
-### `npm run eject`
+Le système visuel est décrit dans `DESIGN.md`, le produit et ses publics dans `PRODUCT.md`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+  Page/          une page par dossier (Accueil, Participer, Faq, Contact, Legal…)
+  Components/    éléments partagés (Header, Footer, Heros, formulaires, cookies…)
+  services/      appels à l'API
+  utils/         fonctions utilitaires
+  assets/        données, images, vidéos
+scripts/
+  vite-plugin-seo.js   génère au build une page HTML par route, sitemap.xml et robots.txt
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Déploiement sur le VPS
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+`npm run build` produit `build/`, avec un `index.html` par route (`build/participer/index.html`…) pour que les réseaux sociaux, qui n'exécutent pas le JavaScript, affichent le bon titre. Le serveur doit servir ce fichier avant de se rabattre sur `/index.html`. Exemple nginx :
 
-## Learn More
+```nginx
+server {
+    server_name exemple.fr;
+    root /var/www/cine-action-festival/build;
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+    location / {
+        try_files $uri $uri/index.html /index.html;
+    }
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+    # Fichiers versionnés par Vite : cache long.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}
+```
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Le site doit être servi en HTTPS (par exemple avec Let's Encrypt et certbot), puisqu'il recueille des adresses e-mail et des mots de passe.

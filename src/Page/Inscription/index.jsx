@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Field, Fieldset, SelectChevron } from '../../Compenants/Form'
-import { ArrowRight, Check, User } from '../../Compenants/Icons'
+import { Field, Fieldset, SelectChevron } from '../../Components/Form'
+import { ArrowRight, Check, User } from '../../Components/Icons'
 
 const INITIAL = {
     email: '',

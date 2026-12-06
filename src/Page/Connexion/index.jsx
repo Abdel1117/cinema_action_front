@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Field } from '../../Compenants/Form'
-import { ArrowRight } from '../../Compenants/Icons'
+import { Field } from '../../Components/Form'
+import { ArrowRight } from '../../Components/Icons'
 import still from '../../assets/stills/reel-20.jpg'
 
 export default function Connexion() {

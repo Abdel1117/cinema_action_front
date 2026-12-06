@@ -1,6 +1,6 @@
 import React from 'react'
-import PageHeader from '../../Compenants/PageHeader'
-import { formatDate } from '../../Compenants/TimeStamp'
+import PageHeader from '../../Components/PageHeader'
+import { formatDate } from '../../utils/date'
 import { LEGAL } from '../../assets/Data/legal'
 
 // Valeur légale pas encore fournie par l'association.

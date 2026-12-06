@@ -20,11 +20,20 @@ export const FESTIVAL = {
     ],
 };
 
+// « Dates et lieu à annoncer » tant que l'édition n'est pas fixée.
+export function editionLabel() {
+    const { dates, venue } = FESTIVAL.edition;
+    if (dates && venue) return `${dates} · ${venue}`;
+    if (dates) return `${dates} · lieu à annoncer`;
+    if (venue) return `Dates à annoncer · ${venue}`;
+    return "Dates et lieu à annoncer";
+}
+
 export const NAV_LINKS = [
     { to: "/about", label: "Le festival" },
     { to: "/participer", label: "Participer" },
     { to: "/faq", label: "FAQ" },
-    { to: "/a_venir", label: "Contact" },
+    { to: "/contact", label: "Contact" },
 ];
 
 // Les quatre pôles de la semaine (texte réel de la page À propos, reformulé).
