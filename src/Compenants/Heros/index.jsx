@@ -4,6 +4,7 @@ import showreel from '../../assets/video/showreel-loop.mp4'
 import poster from '../../assets/stills/reel-20.jpg'
 import { FESTIVAL } from '../../assets/Data/festival'
 import TimeStamp from '../TimeStamp'
+import NotifyForm from '../NotifyForm'
 import { editionLabel } from '../Provisional'
 import { ArrowRight, Pause, Play } from '../Icons'
 
@@ -75,7 +76,10 @@ export default function Heros() {
                         </div>
                     </div>
 
-                    <TimeStamp className="fade-up lg:col-span-4" />
+                    <div className="fade-up lg:col-span-4">
+                        <TimeStamp />
+                        <NotifyForm className="mt-6" />
+                    </div>
                 </div>
 
                 <div className="mt-12 flex flex-col gap-1 border-t border-paper/20 pt-4 text-sm text-mute md:flex-row md:items-center md:justify-between md:gap-6">

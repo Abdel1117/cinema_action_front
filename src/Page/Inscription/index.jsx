@@ -279,6 +279,14 @@ export default function Inscription() {
                                         {errors.consent}
                                     </p>
                                 )}
+                                <p className="mt-6 max-w-prose text-sm leading-relaxed text-mute">
+                                    L'association Ciné Action Festival utilise ces informations pour gérer votre compte et
+                                    votre participation au concours. Vous pouvez y accéder, les corriger ou les faire
+                                    supprimer à tout moment.{' '}
+                                    <Link to="/confidentialite#compte" className="text-paper underline hover:text-mute">
+                                        Vos données et vos droits
+                                    </Link>
+                                </p>
                             </div>
 
                             <button type="submit" className="btn-primary w-full sm:w-auto">

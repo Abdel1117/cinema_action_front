@@ -44,6 +44,7 @@ Candidate path, as stated on the current site: Inspiration → Inscription (acco
 ## Brand Commitments
 
 - Official name: **Ciné Action Festival**.
+- Publisher: the association Ciné Action Festival (loi 1901), based in Longjumeau (91160). The site is developed by one member and hosted on an OVH VPS. Legal details (street address, RNA number, phone, e-mail, director of publication, developer name) live in `src/assets/Data/legal.js`; missing ones show "à compléter".
 - The incumbent visual look (yellow #FCCD04, Comic Neue, blue buttons) is not binding; it is being replaced.
 - Standing preference (chosen 2026-11-21): the category standard for film-festival websites, played straight, with no gimmick world. Craft bar: the Festival de Cannes website.
 
