@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Field, Fieldset, SelectChevron } from '../../Components/Form'
 import { ArrowRight, Check, User } from '../../Components/Icons'
+import PortfolioField from '../../Components/PortfolioField'
+import { createLink, linkFieldName, portfolioUrls, validatePortfolio } from '../../utils/portfolio'
 
 const INITIAL = {
     email: '',
@@ -37,7 +39,7 @@ const REQUIRED = {
     country: 'Choisissez votre pays.',
 }
 
-function validate(form) {
+function validate(form, portfolio) {
     const errors = {}
     Object.entries(REQUIRED).forEach(([key, message]) => {
         if (!String(form[key]).trim()) errors[key] = message
@@ -54,6 +56,8 @@ function validate(form) {
     if (form.postcode && form.country === 'France' && !/^\d{5}$/.test(form.postcode.trim())) {
         errors.postcode = 'Un code postal français compte 5 chiffres.'
     }
+    // Avant le consentement : la première erreur reçoit le focus, dans l'ordre du formulaire.
+    Object.assign(errors, validatePortfolio(portfolio))
     if (!form.consent) {
         errors.consent = 'Acceptez le règlement du concours pour vous inscrire.'
     }
@@ -64,6 +68,7 @@ export default function Inscription() {
     const [form, setForm] = useState(INITIAL)
     const [errors, setErrors] = useState({})
     const [picture, setPicture] = useState(null)
+    const [portfolio, setPortfolio] = useState(() => [createLink()])
     const [done, setDone] = useState(false)
     const formRef = useRef(null)
 
@@ -75,6 +80,11 @@ export default function Inscription() {
         if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined }))
     }
 
+    const handlePortfolioEdit = (id) => {
+        const name = linkFieldName(id)
+        if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined }))
+    }
+
     const handlePicture = (event) => {
         const file = event.target.files && event.target.files[0]
         if (!file) return
@@ -83,7 +93,7 @@ export default function Inscription() {
 
     const handleForm = (e) => {
         e.preventDefault()
-        const found = validate(form)
+        const found = validate(form, portfolio)
         setErrors(found)
         const first = Object.keys(found)[0]
         if (first) {
@@ -91,7 +101,7 @@ export default function Inscription() {
             if (el) el.focus()
             return
         }
-        console.log({ ...form, picture: picture ? picture.file : null })
+        console.log({ ...form, picture: picture ? picture.file : null, portfolio: portfolioUrls(portfolio) })
         setDone(true)
     }
 
@@ -244,6 +254,14 @@ export default function Inscription() {
                                         </label>
                                     </div>
                                     <p className="field-hint">JPG, PNG ou WebP.</p>
+                                </div>
+                                <div className="sm:col-span-2">
+                                    <PortfolioField
+                                        links={portfolio}
+                                        setLinks={setPortfolio}
+                                        errors={errors}
+                                        onEdit={handlePortfolioEdit}
+                                    />
                                 </div>
                             </Fieldset>
 

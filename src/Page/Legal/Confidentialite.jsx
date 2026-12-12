@@ -49,7 +49,7 @@ export default function Confidentialite() {
                         items={[
                             [
                                 'Données',
-                                "Identité (nom, prénom, pseudo, genre, date de naissance), coordonnées (e-mail, téléphone, adresse postale), structure ou association si vous en indiquez une, photo de profil et mot de passe, jamais conservé en clair. Puis le film envoyé et ses informations : titre, sous-titres, équipe.",
+                                "Identité (nom, prénom, pseudo, genre, date de naissance), coordonnées (e-mail, téléphone, adresse postale), structure ou association si vous en indiquez une, photo de profil, liens de portfolio et mot de passe, jamais conservé en clair. Puis le film envoyé et ses informations : titre, sous-titres, équipe.",
                             ],
                             [
                                 'Utilisation',
