@@ -5,6 +5,7 @@ import Footer from './Components/Footer';
 import Accueil from './Page/Accueil';
 import Participer from './Page/Participer';
 import Faq from './Page/Faq';
+import Galerie from './Page/Galerie';
 import About from './Page/A_Propos';
 import Connexion from './Page/Connexion';
 import Contact from './Page/Contact';
@@ -59,6 +60,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Accueil />} />
         <Route path='/participer' element={<Participer />} />
+        <Route path='/galerie' element={<Galerie />} />
         <Route path='/faq' element={<Faq />} />
         <Route path='/about' element={<About />} />
         <Route path='/inscription' element={<Inscription />} />

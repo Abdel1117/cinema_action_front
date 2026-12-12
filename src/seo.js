@@ -28,6 +28,11 @@ export const PAGES = {
         description:
             "Les conditions du concours de courts métrages d'action : durée, thème imposé, formats techniques, sécurité et envoi du film.",
     },
+    "/galerie": {
+        title: "Galerie · Ciné Action Festival",
+        description:
+            "L'action en images : combats, arts martiaux, cascades, pyrotechnie et armes, en plans tirés du showreel de Serge Crozon.",
+    },
     "/faq": {
         title: "Questions fréquentes · Ciné Action Festival",
         description: "Les réponses aux questions sur le concours, le film, l'inscription et le festival.",

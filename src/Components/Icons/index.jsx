@@ -17,6 +17,14 @@ export function ArrowRight({ className = 'h-5 w-5' }) {
     )
 }
 
+export function ArrowLeft({ className = 'h-5 w-5' }) {
+    return (
+        <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+            <path d="M20 12H5M11 6l-6 6 6 6" />
+        </svg>
+    )
+}
+
 export function ArrowUpRight({ className = 'h-4 w-4' }) {
     return (
         <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...stroke}>

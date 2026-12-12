@@ -32,6 +32,7 @@ export function editionLabel() {
 export const NAV_LINKS = [
     { to: "/about", label: "Le festival" },
     { to: "/participer", label: "Participer" },
+    { to: "/galerie", label: "Galerie" },
     { to: "/faq", label: "FAQ" },
     { to: "/contact", label: "Contact" },
 ];

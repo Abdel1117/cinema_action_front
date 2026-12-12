@@ -36,6 +36,7 @@ Ces valeurs sont publiques (elles finissent dans le JavaScript envoyé au naviga
 | `src/assets/Data/festival.js` | Durée des films, date d'ouverture des inscriptions, dates et lieu de l'édition, réseaux sociaux, mention « provisoire » |
 | `src/assets/Data/legal.js` | Informations légales (siège, RNA, contacts, direction de la publication). Une valeur `null` s'affiche « à compléter ». |
 | `src/assets/Data/QuestionList.js` | Questions de la FAQ |
+| `src/assets/Data/gallery.js` | Images de la galerie (fichiers dans `src/assets/gallery/`), leur thème, leur titre et leur texte alternatif |
 | `src/seo.js` | Titre et description de chaque page. Toute nouvelle route publique doit y être ajoutée. |
 | `public/og-image.jpg` | Image d'aperçu sur les réseaux sociaux (1200 × 630) |
 
