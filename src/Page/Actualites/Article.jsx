@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router'
 import { ArrowLeft } from '../../Components/Icons'
 import { findArticle } from '../../content/news'
 import { formatDate } from '../../utils/date'

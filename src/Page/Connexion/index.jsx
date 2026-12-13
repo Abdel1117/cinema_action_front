@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { Field } from '../../Components/Form'
 import { ArrowRight } from '../../Components/Icons'
 import still from '../../assets/stills/reel-20.jpg'

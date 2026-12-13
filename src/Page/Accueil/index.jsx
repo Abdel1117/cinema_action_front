@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import Heros from '../../Components/Heros'
 import { ArrowRight } from '../../Components/Icons'
 import { CRAFTS, FESTIVAL, STEPS, STRANDS } from '../../assets/Data/festival'

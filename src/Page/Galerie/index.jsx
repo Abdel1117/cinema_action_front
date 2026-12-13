@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import PageHeader from '../../Components/PageHeader'
 import { ArrowLeft, ArrowRight, Close } from '../../Components/Icons'
 import { GALLERY, GALLERY_CREDIT, GALLERY_THEMES } from '../../assets/Data/gallery'

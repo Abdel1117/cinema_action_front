@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { FESTIVAL } from '../../assets/Data/festival'
 import { notifyAvailable, subscribeToOpening } from '../../services/notify'
 import { Check } from '../Icons'

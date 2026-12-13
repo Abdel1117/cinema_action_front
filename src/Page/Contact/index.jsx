@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import PageHeader from '../../Components/PageHeader'
 import { ArrowRight, ArrowUpRight, SocialIcon } from '../../Components/Icons'
 import { FESTIVAL } from '../../assets/Data/festival'

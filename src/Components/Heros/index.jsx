@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import showreel from '../../assets/video/showreel-loop.mp4'
 import poster from '../../assets/stills/reel-20.jpg'
 import { FESTIVAL, editionLabel } from '../../assets/Data/festival'

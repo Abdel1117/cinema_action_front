@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { FESTIVAL } from '../../assets/Data/festival'
 import { MAIN_LINKS } from '../../navigation'
 import { SocialIcon } from '../Icons'
