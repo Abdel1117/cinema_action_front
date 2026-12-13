@@ -9,6 +9,8 @@ import stillDemo from '../../assets/stills/reel-116.jpg'
 import stillGala from '../../assets/stills/reel-64.jpg'
 import stillPoster from '../../assets/stills/reel-20.jpg'
 import reel from '../../assets/video/Serge_Crozon_presentation.mp4'
+import { NEWS } from '../../content/news'
+import { NewsList } from '../Actualites'
 
 const STRAND_IMAGES = [stillForum, stillExpo, stillDemo, stillGala]
 
@@ -155,6 +157,25 @@ export default function Accueil() {
                     </figure>
                 </div>
             </section>
+
+            {NEWS.length > 0 && (
+                <section aria-labelledby="actualites-title" className="border-t border-line">
+                    <div className="wrap py-24 lg:py-32">
+                        <div className="flex flex-wrap items-end justify-between gap-6">
+                            <h2 id="actualites-title" className="display text-[clamp(2.25rem,4.5vw,4rem)]">
+                                Actualités
+                            </h2>
+                            <Link to="/actualites" className="link-arrow text-paper hover:text-mute">
+                                Toutes les actualités
+                                <ArrowRight className="h-4 w-4" />
+                            </Link>
+                        </div>
+                        <div className="mt-10">
+                            <NewsList items={NEWS.slice(0, 3)} headingLevel={3} />
+                        </div>
+                    </div>
+                </section>
+            )}
 
             <section aria-labelledby="gala-title" className="border-t border-line">
                 <div className="wrap grid gap-10 py-24 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-32">

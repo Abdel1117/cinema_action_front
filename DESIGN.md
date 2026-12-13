@@ -329,7 +329,7 @@ Blunt flat slabs with sentence-case labels; a colour change is the only feedback
 ### Navigation
 - **Header:** 80px tall, 96px from 1024px. On the home page it lies transparent over the hero; everywhere else it is sticky, solid ink, with a Hairline bottom edge.
 - **Links:** Nav type in paper at 80%, turning full paper on hover over 150ms. The active link is full paper with a 1px Signal Red underline set just below it. Connexion sits as a link beside the compact red "S'inscrire".
-- **Mobile (below 1024px):** A "Menu" button with a two-line icon opens a full-screen ink dialog: the logotype and "Fermer" at the top, the links as Anton headlines (2.75rem) in a hairline-ruled list with the active one in Lit Signal, and Connexion (outline) beside S'inscrire (primary) at the bottom. Escape closes it and the page behind stops scrolling.
+- **Mobile and narrow desktop (below 1280px):** The inline links need 1280px once the menu holds Programme, Sélection and Actualités, so a "Menu" button with a two-line icon opens a full-screen ink dialog: the logotype and "Fermer" at the top, the links as Anton headlines (2.75rem) in a hairline-ruled list with the active one in Lit Signal, and Connexion (outline) beside S'inscrire (primary) at the bottom. Escape closes it and the page behind stops scrolling.
 - **Skip link:** "Aller au contenu" appears on focus as a paper chip with ink text.
 - **Footer:** A two-line Anton logotype ("Festival" in Dim Grey), columns of links in Credit Grey that turn paper on hover, social accounts without a link shown in Dim Grey with "· bientôt", and a legal bar under a hairline.
 

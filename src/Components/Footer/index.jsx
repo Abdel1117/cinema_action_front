@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { FESTIVAL, NAV_LINKS } from '../../assets/Data/festival'
+import { FESTIVAL } from '../../assets/Data/festival'
+import { MAIN_LINKS } from '../../navigation'
 import { SocialIcon } from '../Icons'
 import { useConsent } from '../Cookies/ConsentContext'
 
@@ -25,7 +26,7 @@ export default function Footer() {
                 <nav aria-label="Pied de page" className="lg:col-span-3">
                     <h2 className="text-sm font-semibold text-paper">Le site</h2>
                     <ul className="mt-5 space-y-3">
-                        {[...NAV_LINKS, { to: '/inscription', label: 'Inscription' }, { to: '/connexion', label: 'Connexion' }].map((link) => (
+                        {[...MAIN_LINKS, { to: '/inscription', label: 'Inscription' }, { to: '/connexion', label: 'Connexion' }].map((link) => (
                             <li key={link.to}>
                                 <Link to={link.to} className="text-base text-mute transition-colors duration-150 hover:text-paper">
                                     {link.label}

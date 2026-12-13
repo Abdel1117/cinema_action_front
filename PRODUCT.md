@@ -35,11 +35,13 @@ Candidate path, as stated on the current site: Inspiration → Inscription (acco
 ## Capabilities and Constraints
 
 - Existing stack: React 18 on Vite, React Router 6, Tailwind CSS 3. No backend wired yet: sign-in and registration log to the console, and the "Me prévenir" alert form stays hidden in production until `VITE_API_URL` is set.
-- Routes: `/` home, `/participer` participation conditions, `/galerie` gallery (stills filtered by action theme, 12 per page), `/faq`, `/about`, `/inscription`, `/connexion`, `/contact` (the old `/a_venir` redirects there), `/mentions-legales`, `/confidentialite`, `/mot-de-passe-oublie` (placeholder). Page titles and share descriptions live in `src/seo.js`.
+- Routes: `/` home, `/programme` the week, prizes, jury, partners and access (data-driven, "à annoncer" until confirmed), `/selection` finalist films (hidden from the menu while empty), `/participer` participation conditions, film checker and candidate kit, `/actualites` and `/actualites/:slug` news from Markdown files (hidden from the menu until the first published article), `/galerie` gallery (stills filtered by action theme, 12 per page), `/faq` with search, `/about`, `/inscription`, `/connexion`, `/contact` (the old `/a_venir` redirects there), `/mentions-legales`, `/confidentialite`, `/mot-de-passe-oublie` (placeholder). Page titles and share descriptions live in `src/seo.js`.
+- Static features that need no backend: in-browser film checker (duration, resolution, aspect, container), "Ajouter à mon agenda" .ics files, candidate kit PDFs generated at build (rules, technical checklist, parental, image-rights and screening authorisations, all provisional), RSS feed, offline mode through a service worker.
 - Registration form fields: email, password and confirmation, first name, last name, phone, company or association (optional), gender, birth date, address, postcode, city, country, profile picture, portfolio links (optional, up to 5: showreel, films, website, IMDb), username, rules acceptance. Google sign-in is offered as an option.
 - Language: French.
 - **Open decision:** the film duration is stated as 2 min 30 in the festival description and 2 min 20 in the step list. Must be confirmed.
-- **Open decision:** dates of the edition, opening of registrations, submission deadline, venue, the imposed theme, and prizes are not known. The countdown in the code targets 1 January 2023, which has passed.
+- **Open decision:** dates of the edition, opening of registrations, submission deadline, venue, the imposed theme, prizes, jury and partners are not known. The countdown targets the provisional opening date in `festival.js`.
+- **Open decision:** the authorisation templates use provisional terms (five years, worldwide, 30-second excerpts) in `KIT_TERMS`; the association must validate them, ideally with a lawyer.
 
 ## Brand Commitments
 

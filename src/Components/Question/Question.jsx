@@ -1,8 +1,8 @@
 import React, { useId, useState } from 'react'
 import { Plus } from '../Icons'
 
-export default function Question({ question }) {
-    const [open, setOpen] = useState(false)
+export default function Question({ question, initialOpen = false }) {
+    const [open, setOpen] = useState(initialOpen)
     const id = useId()
     const panelId = `${id}-reponse`
     const buttonId = `${id}-question`

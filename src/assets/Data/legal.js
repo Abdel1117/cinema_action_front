@@ -30,7 +30,7 @@ export const LEGAL = {
         dataLocation: "France",
     },
     // Date de la dernière modification des pages légales (AAAA-MM-JJ).
-    updated: "2026-12-06",
+    updated: "2026-12-13",
 };
 
 export function publisherAddress() {

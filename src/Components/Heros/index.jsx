@@ -5,6 +5,7 @@ import poster from '../../assets/stills/reel-20.jpg'
 import { FESTIVAL, editionLabel } from '../../assets/Data/festival'
 import TimeStamp from '../TimeStamp'
 import NotifyForm from '../NotifyForm'
+import AddToCalendar from '../AddToCalendar'
 import { ArrowRight, Pause, Play } from '../Icons'
 
 export default function Heros() {
@@ -79,6 +80,7 @@ export default function Heros() {
 
                     <div className="fade-up lg:col-span-4">
                         <TimeStamp />
+                        <AddToCalendar event="opening" className="mt-4 text-sm text-paper/85 hover:text-paper" />
                         <NotifyForm className="mt-6" />
                     </div>
                 </div>

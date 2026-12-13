@@ -98,6 +98,14 @@ export default function Confidentialite() {
                                     'Vidéos YouTube',
                                     'Chargées seulement si vous les autorisez. Google peut alors déposer des cookies et recevoir des données sur votre navigation, y compris aux États-Unis.',
                                 ],
+                                [
+                                    'Carte OpenStreetMap',
+                                    "Chargée seulement si vous cliquez sur « Afficher la carte », sur la page Programme. La fondation OpenStreetMap, au Royaume-Uni, reçoit alors votre adresse IP, comme pour toute page web consultée.",
+                                ],
+                                [
+                                    'Consultation hors connexion',
+                                    "Le site enregistre ses propres pages et fichiers dans votre navigateur pour rester consultable sans réseau. Aucune donnée personnelle n'y est conservée.",
+                                ],
                             ]}
                         />
                     </div>

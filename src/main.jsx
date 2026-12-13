@@ -15,3 +15,11 @@ root.render(
     </BrowserRouter>
   </React.StrictMode>
 );
+
+// Mode hors ligne : le service worker (build/sw.js, écrit au build) garde le site consultable sans réseau.
+// En développement, il n'est pas enregistré, pour toujours voir la dernière version du code.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}

@@ -21,7 +21,13 @@ export default defineConfig([
   },
   {
     files: ['*.config.js', 'scripts/**/*.js'],
+    ignores: ['scripts/sw-template.js'],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['scripts/sw-template.js'],
+    extends: [js.configs.recommended],
+    languageOptions: { globals: globals.serviceworker },
   },
 ])

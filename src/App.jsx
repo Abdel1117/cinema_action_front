@@ -12,15 +12,28 @@ import Contact from './Page/Contact';
 import Inscription from './Page/Inscription';
 import MentionsLegales from './Page/Legal/MentionsLegales';
 import Confidentialite from './Page/Legal/Confidentialite';
+import Programme from './Page/Programme';
+import Selection from './Page/Selection';
+import Actualites from './Page/Actualites';
+import Article from './Page/Actualites/Article';
+import OfflineNotice from './Components/OfflineNotice';
+import { findArticle } from './content/news';
 import { ConsentProvider } from './Components/Cookies/ConsentContext';
 import CookieBanner from './Components/Cookies/CookieBanner';
-import { NOT_FOUND_TITLE, PAGES } from './seo';
+import { NOT_FOUND_TITLE, PAGES, articlePage } from './seo';
+
+function pageMeta(pathname) {
+  const route = pathname.replace(/(.)\/$/, '$1');
+  if (PAGES[route]) return PAGES[route];
+  const article = route.startsWith('/actualites/') && findArticle(route.slice('/actualites/'.length));
+  return article ? articlePage(article) : null;
+}
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const page = PAGES[pathname.replace(/(.)\/$/, '$1')];
+    const page = pageMeta(pathname);
     document.title = page ? page.title : NOT_FOUND_TITLE;
     const description = document.querySelector('meta[name="description"]');
     if (description && page) description.setAttribute('content', page.description);
@@ -57,9 +70,14 @@ function App() {
       <RouteEffects />
       <CookieBanner />
       <Header />
+      <OfflineNotice />
       <Routes>
         <Route path="/" element={<Accueil />} />
+        <Route path='/programme' element={<Programme />} />
+        <Route path='/selection' element={<Selection />} />
         <Route path='/participer' element={<Participer />} />
+        <Route path='/actualites' element={<Actualites />} />
+        <Route path='/actualites/:slug' element={<Article notFound={<NotFound />} />} />
         <Route path='/galerie' element={<Galerie />} />
         <Route path='/faq' element={<Faq />} />
         <Route path='/about' element={<About />} />

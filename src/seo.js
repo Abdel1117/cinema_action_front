@@ -23,10 +23,23 @@ export const PAGES = {
         description:
             "Une semaine consacrée au cinéma d'action : forum des métiers de l'ombre, exposition, journée de démonstrations et soirée de gala avec les films finalistes.",
     },
+    "/programme": {
+        title: "Programme · Ciné Action Festival",
+        description:
+            "La semaine du festival jour par jour, les prix, le jury, les partenaires et l'accès au lieu de la prochaine édition.",
+    },
+    "/selection": {
+        title: "Sélection · Ciné Action Festival",
+        description: "Les courts métrages d'action finalistes, projetés en compétition lors de la soirée de gala.",
+    },
+    "/actualites": {
+        title: "Actualités · Ciné Action Festival",
+        description: "Les annonces du Ciné Action Festival : dates, thème du concours, sélection et programme.",
+    },
     "/participer": {
         title: "Participer · Ciné Action Festival",
         description:
-            "Les conditions du concours de courts métrages d'action : durée, thème imposé, formats techniques, sécurité et envoi du film.",
+            "Les conditions du concours de courts métrages d'action : durée, thème, formats techniques, kit du candidat en PDF et vérificateur de film.",
     },
     "/galerie": {
         title: "Galerie · Ciné Action Festival",
@@ -67,3 +80,17 @@ export const PAGES = {
 };
 
 export const NOT_FOUND_TITLE = "Page introuvable · Ciné Action Festival";
+
+// Flux RSS des actualités, écrit au build.
+export const RSS = { path: "/rss.xml", title: "Actualités · Ciné Action Festival" };
+
+// Titre et description d'une annonce (src/content/actualites/*.md).
+export function articlePage(article) {
+    return {
+        title: `${article.title} · ${SITE.name}`,
+        description: article.description,
+        image: article.image && { src: article.image, alt: article.imageAlt },
+        type: "article",
+        published: article.date,
+    };
+}

@@ -146,6 +146,74 @@
 }
 
 @layer components {
+  /* Texte d'une actualité, converti depuis le Markdown au build. */
+  .news-prose {
+    @apply max-w-prose text-lg leading-relaxed text-paper/85;
+  }
+
+  .news-prose > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .news-prose h2 {
+    @apply text-2xl font-semibold leading-snug text-paper;
+    margin-top: 3.5rem;
+  }
+
+  .news-prose h3 {
+    @apply text-xl font-semibold leading-snug text-paper;
+    margin-top: 2.5rem;
+  }
+
+  .news-prose h2 + *,
+  .news-prose h3 + * {
+    margin-top: 0.75rem;
+  }
+
+  .news-prose a {
+    @apply text-paper underline transition-colors duration-150 hover:text-mute;
+  }
+
+  .news-prose strong {
+    @apply font-semibold text-paper;
+  }
+
+  .news-prose ul,
+  .news-prose ol {
+    padding-left: 1.25rem;
+  }
+
+  .news-prose ul {
+    list-style: square;
+  }
+
+  .news-prose ol {
+    list-style: decimal;
+  }
+
+  .news-prose li + li {
+    margin-top: 0.5rem;
+  }
+
+  .news-prose li::marker {
+    color: #6b6b6b;
+  }
+
+  .news-prose blockquote {
+    @apply border-l border-line-strong pl-6 text-mute;
+  }
+
+  .news-prose hr {
+    @apply border-line;
+    margin-block: 3rem;
+  }
+
+  .news-prose img {
+    @apply w-full;
+  }
+}
+
+@layer components {
   .hero-scrim {
     background-image: linear-gradient(
       180deg,
